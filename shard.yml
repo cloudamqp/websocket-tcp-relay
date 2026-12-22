@@ -12,6 +12,6 @@ dependencies:
   amq-protocol:
     github: cloudamqp/amq-protocol.cr
 
-crystal: 1.0.0
+crystal: ">= 1.20.0"
 
 license: Apache-2.0
