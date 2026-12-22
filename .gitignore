@@ -4,3 +4,4 @@
 /.shards/
 *.dwarf
 .claude/settings.local.json
+/e2e/node_modules/
