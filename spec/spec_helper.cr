@@ -1,2 +1,3 @@
 require "spec"
-require "../src/websocket-tcp-relay/websocket_relay"
+require "http/server"
+require "../src/websocket-tcp-relay/subprotocol_handler"

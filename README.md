@@ -48,3 +48,39 @@ webroot = /var/lib/wwwroot
 tls-cert = /etc/ssl/certs/fullchain.pem
 tls-key = /etc/ssl/private/privkey.pem
 ```
+
+## Web-AMQP
+
+The relay works with both AMQP 0-9-1 and AMQP 1.0 clients, as long as the upstream broker supports the protocol. The `amqp` WebSocket subprotocol is accepted when the client offers it.
+
+With [amqp-client.js](https://github.com/cloudamqp/amqp-client.js) (AMQP 0-9-1):
+
+```js
+const client = new AMQPWebSocketClient("ws://localhost:15670/", "/", "guest", "guest")
+const connection = await client.connect()
+```
+
+With [rhea](https://github.com/amqp/rhea) (AMQP 1.0):
+
+```js
+const ws = client.websocket_connect(WebSocket)
+const connection = client.connect({
+  connection_details: ws("ws://localhost:15670/", ["amqp"]),
+  username: "guest",
+  password: "guest",
+})
+```
+
+## Tests
+
+`crystal spec` runs the unit specs. The tests in `e2e` run the clients above through the relay to a real broker, and need Node.js 22 or later:
+
+```bash
+docker run -d -p 5672:5672 rabbitmq:4
+shards build
+cd e2e
+npm ci
+npm test
+```
+
+Set `UPSTREAM` to use another broker than `tcp://127.0.0.1:5672`. It must support both protocols and have the `guest` user.
